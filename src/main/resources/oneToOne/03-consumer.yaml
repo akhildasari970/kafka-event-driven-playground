@@ -1,0 +1,14 @@
+spring:
+  cloud:
+    function:
+      definition: paymentConsumer
+    stream:
+      bindings:
+        paymentConsumer-in-0:
+          destination: payment-events
+      kafka:
+        binder:
+          brokers:
+            - localhost:9092
+          consumer-properties:
+            auto.offset.reset: earliest

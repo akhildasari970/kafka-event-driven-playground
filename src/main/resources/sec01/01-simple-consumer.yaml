@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    function:
+      definition: consumer;firstConsumer
+    stream:
+      bindings:
+        consumer-in-0:
+          destination: demo-topic
+        firstConsumer-in-0:
+          destination: demo-topic
+      kafka:
+        binder:
+          brokers:
+            - localhost:9092
+          consumer-properties:
+            auto.offset.reset: earliest
