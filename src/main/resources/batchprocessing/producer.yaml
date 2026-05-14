@@ -1,0 +1,14 @@
+spring:
+  cloud:
+    function:
+      definition: producer
+    stream:
+      poller:
+        fixed-delay: 100
+      bindings:
+        producer-out-0:
+          destination: batch-processed-event
+      kafka:
+        binder:
+          brokers:
+            - localhost:9092

@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    function:
+      definition: consumer
+    stream:
+      bindings:
+        consumer-in-0:
+          destination: batch-processed-event
+      kafka:
+        binder:
+          brokers:
+            - localhost:9092
+          consumer-properties:
+            max.poll.records: 100
+            consumer:
+              batch.mode: true
+            auto.offset.reset: earliest
